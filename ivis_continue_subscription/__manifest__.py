@@ -1,0 +1,21 @@
+{
+    'name': 'IVIS Continue Subscription',
+    "author": "IVIS",
+    "website": "https://www.intelliVersal.com",
+    "support": "info@intelliVersal.com",
+    'category': 'Extra Tools',
+    "summary": "IVIS Continue Subscription",
+    "description": """IVIS Continue Subscription""",
+    "version": "17.0",
+    "application": True,
+    'depends': ['sale_subscription'],
+    'data': [
+        'views/sale_subscription_views.xml',
+    ],
+    "images": [],
+    "price": 4000000,
+    "currency": "EUR",
+    "license": "OPL-1",
+    "auto_install": False,
+    "installable": True,
+}

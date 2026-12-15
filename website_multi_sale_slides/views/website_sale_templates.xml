@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="cart_lines_inherit" inherit_id="website_sale.cart_lines">
+
+            <!-- Inject member list inside the product info div, after the delete button block -->
+            <xpath expr="//div[hasclass('o_cart_product')]//div[hasclass('flex-grow-1')]" position="inside">
+                <div class="team-members" t-att-data-line-id="line.id" t-if="line.member_ids">
+                    <strong>Members:</strong>
+                    <div class="member-row mb-2">
+                        <ul>
+                            <t t-foreach="line.member_ids" t-as="member">
+                                <li>
+                                    <span t-esc="member.name"/>
+                                    (<span t-esc="member.email"/>)
+                                </li>
+                            </t>
+                        </ul>
+                    </div>
+                </div>
+            </xpath>
+
+    </template>
+</odoo>

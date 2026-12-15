@@ -1,0 +1,109 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_multi_sale_slides
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: \n"
+
+#. module: website_multi_sale_slides
+#: model_terms:ir.ui.view,arch_db:website_multi_sale_slides.course_buy_course_button
+msgid "Please Register to Continue"
+msgstr "Bitte registrieren Sie sich, um fortzufahren"
+
+#. module: website_multi_sale_slides
+#: model_terms:ir.ui.view,arch_db:website_multi_sale_slides.course_buy_course_button
+msgid "Enter Quantity"
+msgstr "Geben Sie die Menge ein"
+
+#. module: website_multi_sale_slides
+#: model_terms:ir.ui.view,arch_db:website_multi_sale_slides.course_buy_course_button
+msgid "Close"
+msgstr "Schließen"
+
+#. module: website_multi_sale_slides
+#: model_terms:ir.ui.view,arch_db:website_multi_sale_slides.course_buy_course_button
+msgid "Number of Participants:"
+msgstr "Anzahl der Teilnehmer*innen:"
+
+#. module: website_multi_sale_slides
+#: model_terms:ir.ui.view,arch_db:website_multi_sale_slides.course_buy_course_button
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#. module: website_multi_sale_slides
+#: model_terms:ir.ui.view,arch_db:website_multi_sale_slides.course_buy_course_button
+msgid "Next"
+msgstr "Nächste"
+
+#. module: website_multi_sale_slides
+#: model_terms:ir.ui.view,arch_db:website_multi_sale_slides.course_buy_course_button
+msgid "Enter Members Details"
+msgstr "Geben Sie die Mitgliedsdaten ein"
+
+#. module: website_multi_sale_slides
+#: model_terms:ir.ui.view,arch_db:website_multi_sale_slides.course_buy_course_button
+msgid "Back"
+msgstr "Zurück"
+
+#. module: website_multi_sale_slides
+#: model_terms:ir.ui.view,arch_db:website_multi_sale_slides.course_buy_course_button
+msgid "Buy Now"
+msgstr "Jetzt kaufen"
+
+#. module: website_multi_sale_slides
+#: model_terms:ir.ui.view,arch_db:website_multi_sale_slides.cart_lines_inherit
+msgid "Members:"
+msgstr "Teilnehmer*innen:"
+
+#. module: website_multi_sale_slides
+#. odoo-javascript
+#: code:addons/website_multi_sale_slides/static/src/js/slides_course_join.js:0
+#, javascript-format
+msgid "Participant"
+msgstr "Teilnehmer*in"
+
+#. module: website_multi_sale_slides
+#. odoo-javascript
+#: code:addons/website_multi_sale_slides/static/src/js/slides_course_join.js:0
+#, javascript-format
+msgid "Name:"
+msgstr "Name:"
+
+#. module: website_multi_sale_slides
+#. odoo-javascript
+#: code:addons/website_multi_sale_slides/static/src/js/slides_course_join.js:0
+#, javascript-format
+msgid "Email:"
+msgstr "E-Mail:"
+
+#. module: website_multi_sale_slides
+#. odoo-javascript
+#: code:addons/website_multi_sale_slides/static/src/js/slides_course_join.js:0
+#, javascript-format
+msgid "Confirm Email:"
+msgstr "E-Mail Bestätigen:"
+
+#. module: website_multi_sale_slides
+#. odoo-javascript
+#: code:addons/website_multi_sale_slides/static/src/js/slides_course_join.js:0
+#, javascript-format
+msgid "The email addresses do not match."
+msgstr "Die E-Mail-Adressen stimmen nicht überein."
+
+#. module: website_multi_sale_slides
+#. odoo-python
+#: code:addons/website_multi_sale_slides/models/sale_order.py:0
+#, python-format
+msgid "You can only add a course for each member in your cart."
+msgstr "Sie können pro Teilnehmer*in in Ihrem Warenkorb nur einen Kurs hinzufügen."
+
+#. module: website_multi_sale_slides
+#. odoo-python
+#: code:addons/website_multi_sale_slides/models/sale_order.py:0
+#, python-format
+msgid "Some of users are already members of this course."
+msgstr "Einige der Benutzer sind bereits Mitglieder dieses Kurses."

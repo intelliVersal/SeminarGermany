@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="sale_subscription.sale_subscription_action"
+            model="ir.actions.act_window">
+        <field name="domain">
+            [('subscription_state', 'in',
+            ['1_draft', '3_progress', '4_paused',
+             '6_churn', '8_payment_failure'])]
+        </field>
+
+    </record>
+</odoo>

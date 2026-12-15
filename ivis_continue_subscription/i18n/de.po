@@ -1,0 +1,21 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ivis_continue_subscription
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-12 11:50+0000\n"
+"PO-Revision-Date: 2026-11-12 11:50+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: ivis_continue_subscription
+#: model:ir.model.fields.selection,name:ivis_continue_subscription.selection__sale_order__subscription_state__8_payment_failure
+msgid "Payment Failure"
+msgstr "Zahlungsausfall"
