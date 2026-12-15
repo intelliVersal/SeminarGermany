@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Thank-you page shown after a quotation request is submitted -->
+    <template id="request_quotation">
+        <t t-call="website.layout">
+            <div class="wrap">
+                <div class="container">
+                    <br/>
+                    <p style="margin-top:20px">Thanks for your order. We will get back to you!</p>
+                    <a href="/shop" class="btn btn-primary">Continue Shopping</a>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!--
+        Override the payment submit button (payment/views/payment_form_templates.xml).
+        When 'Quotation Request' is enabled on the website, replace the Pay button
+        with a "Request a quote" link that submits the order without payment.
+        When disabled, render the standard (initially disabled) Pay button as usual.
+    -->
+    <template id="payment.submit_button">
+        <a
+            href="/request/quotation"
+            name="request_quotation"
+            class="btn btn-primary w-100 w-md-auto ms-auto px-5"
+            t-if="website.quotation_request"
+        >Request a quote</a>
+        <button
+            name="o_payment_submit_button"
+            type="submit"
+            t-out="submit_button_label"
+            class="btn btn-primary w-100 w-md-auto ms-auto px-5"
+            disabled="true"
+            t-if="not website.quotation_request"
+        />
+    </template>
+
+</odoo>

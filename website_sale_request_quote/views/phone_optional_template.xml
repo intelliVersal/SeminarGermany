@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="phone_optional_address" inherit_id="portal.address_form_fields"
+              name="Phone Optional - Remove Required Star">
+
+        <xpath expr="//input[@id='o_phone']" position="attributes">
+            <attribute name="required"></attribute>
+        </xpath>
+
+        <xpath expr="//div[@id='div_phone']/label" position="attributes">
+            <attribute name="class">col-form-label label-optional</attribute>
+        </xpath>
+
+    </template>
+</odoo>

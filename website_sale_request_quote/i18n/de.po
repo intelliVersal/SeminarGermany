@@ -1,0 +1,25 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* website_sale_request_quote
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: \n"
+
+#. module: website_sale_request_quote
+#: model_terms:ir.ui.view,arch_db:website_sale_request_quote.request_quotation
+msgid "Thanks for your order. We will get back to you!"
+msgstr "Vielen Dank für Ihre Bestellung. Wir melden uns bei Ihnen!"
+
+#. module: website_sale_request_quote
+#: model_terms:ir.ui.view,arch_db:website_sale_request_quote.request_quotation
+msgid "Continue Shopping"
+msgstr "Weiter einkaufen"
+
+#. module: website_sale_request_quote
+#: model_terms:ir.ui.view,arch_db:payment.submit_button
+msgid "Request a quote"
+msgstr "Angebot anfordern"
