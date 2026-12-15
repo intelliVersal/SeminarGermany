@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <!--
+        Sequence used to generate the "Zertifizierungsnr." printed on the
+        certification report. Starts at 0000000350 so it continues on from
+        the existing hardcoded numbers already handed out (up to 0000000219),
+        with some headroom in between.
+
+        noupdate="1" so that number_next is only used the first time this
+        record is created (on install), and is never reset back to 350 on
+        a module upgrade after numbers have already been handed out.
+    -->
+    <record id="seq_survey_certification_number" model="ir.sequence">
+        <field name="name">Survey Certification Number</field>
+        <field name="code">survey.user_input.certification</field>
+        <field name="implementation">no_gap</field>
+        <field name="padding">10</field>
+        <field name="number_next">350</field>
+        <field name="number_increment">1</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

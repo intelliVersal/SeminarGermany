@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="my_certification_report_view">
+        <div t-att-data-oe-model="user_input._name" t-att-data-oe-id="user_input.id"
+             t-attf-class="#{'article certification-wrapper ' + layout_template + ' ' + layout_color}">
+            <div style="font-size:18px;">
+
+                <div style="padding: 20px 20px 0 20px; font-family: Arial, sans-serif; border: 0px">
+                    <div class="col-12 mb4 text-center">
+                        <!-- <t t-esc="user_input.slide_id.channel_id.image_1920" style="max-height: 125px; max-width: 30%; text-align:center" alt=""/> -->
+                        <img t-if="user_input.slide_id and user_input.slide_id.channel_id.company_id"
+                             t-att-src="image_data_uri(user_input.slide_id.channel_id.company_id.logo)"
+                             style="max-height: 150px;" alt="Logo"/>
+                        <img t-elif="user_input.slide_id and user_input.slide_id.channel_id.image_1920"
+                             t-att-src="image_data_uri(user_input.slide_id.channel_id.image_1920)"
+                             style="max-height: 150px;" alt="Logo"/>
+                    </div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <h2>
+                            <strong>Teilnahmebescheinigung</strong>
+                        </h2>
+                        <p style="font-size: 25px; text-decoration: underline;">
+                            <span t-field="user_input.partner_id.name"/>
+                        </p>
+                        <p style="font-size: 20px">hat an folgender Veranstaltung teilgenommen</p>
+                    </div>
+
+                    <div style="margin: 20px 0;">
+                        <table class="table table-borderless"
+                               style="width: 95%; border-collapse: collapse; background: #E5E4E2; margin: auto; table-layout: fixed;">
+                            <colgroup>
+                                <col style="width: 40%;"/>
+                                <col style="width: 60%;"/>
+                            </colgroup>
+                            <tr>
+                                <td>
+                                    <b>Veranstalter der Schulung:</b>
+                                </td>
+                                <td>
+                                    <span t-field="user_input.slide_id.channel_id.website_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <b>Veranstaltungsort:</b>
+                                </td>
+                                <td>Onlineschulung</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <b>Veranstaltungstitel:</b>
+                                </td>
+                                <td>
+                                    <span t-field="user_input.slide_id.channel_id.name"/>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <b>Datum der Durchführung:</b>
+                                </td>
+                                <td>
+                                    <span t-if="user_input.end_datetime" t-esc="user_input.end_datetime.strftime('%d.%m.%Y')"/>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div style="margin: 10px 20px;">
+                        <p style="font-size: 20px; margin-bottom: 0px">
+                            <strong>
+                                <span t-field="user_input.slide_id.channel_id.headline1"/>
+                            </strong>
+                        </p>
+                        <p>
+                            <span t-field="user_input.slide_id.channel_id.description"/>
+                        </p>
+                    </div>
+
+                    <div style="margin: 20px 20px; font-size: 13px;" t-if="user_input.slide_id.channel_id">
+                        <p style="font-size: 20px; margin-bottom: 0px">
+                            <strong>
+                                <span t-field="user_input.slide_id.channel_id.headline2"/>
+                            </strong>
+                        </p>
+                        <p style="margin-top: 10px">
+                            <span t-field="user_input.slide_id.channel_id.rechtsgrundlage_content"/>
+                        </p>
+                    </div>
+                    <br/>
+                    <hr style="background-color:black; width:100%"/>
+
+                    <div class="row" style="margin: 0 20px;font-size: 14px;">
+                        <div class="col-5 text-left">
+                            <span t-field="user_input.slide_id.channel_id.company_id.name"/>
+                            <br/>
+                            <span t-field="user_input.slide_id.channel_id.company_id.street"/>
+                            <br/>
+                            <span t-field="user_input.slide_id.channel_id.company_id.street2"/>
+                            <br/>
+                            <span t-field="user_input.slide_id.channel_id.company_id.state_id.name"
+                                  style="padding-left:5px"/>
+                            <span t-field="user_input.slide_id.channel_id.company_id.zip"/>
+                            <span t-field="user_input.slide_id.channel_id.company_id.city"/>
+                        </div>
+                        <div class="col-5 text-left">
+                            <!--                                <span t-field="user_input.slide_id.channel_id.company_id.email"/><br/>-->
+                            <span t-field="user_input.slide_id.channel_id.company_id.website"/>
+                        </div>
+                        <div class="col-2 d-flex justify-content-end float-right text-end">
+                            <img t-if="user_input.slide_id.channel_id.company_id.favicon"
+                                 t-att-src="image_data_uri(user_input.slide_id.channel_id.company_id.favicon)"
+                                 style="max-height: 45px;" alt="Logo"/>
+                        </div>
+                    </div>
+                    <div style="margin-top:20px; margin-bottom:0px">
+                        <p style="font-size: 10px;">Zertifizierungsnr. <span t-esc="user_input.certification_number"/></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="certification_report_view_custom" inherit_id="survey.certification_report_view">
+        <t t-call="survey.certification_report_view_general" position="replace">
+            <t t-call="custom_certification_report.my_certification_report_view"
+               t-if="user_input.survey_id.certification"/>
+            <t t-call="survey.certification_report_view_general" t-else=""/>
+        </t>
+    </template>
+</odoo>

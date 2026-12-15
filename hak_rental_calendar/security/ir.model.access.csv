@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+# NOTE: The line below is intentionally disabled.
+# This module does NOT define a custom model (hak_rental_calendar.hak_rental_calendar).
+# It only inherits from sale.rental.schedule which is provided by sale_renting.
+# Access rights for sale.rental.schedule are already managed by sale_renting.
+# If a new custom model is added to this module in the future, un-comment and
+# correct the entry below, and add the CSV to the 'data' list in __manifest__.py.
+#
+# access_hak_rental_calendar_hak_rental_calendar,hak_rental_calendar.hak_rental_calendar,model_hak_rental_calendar_hak_rental_calendar,base.group_user,1,1,1,1

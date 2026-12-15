@@ -1,0 +1,31 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* ivis_web_form
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: \n"
+
+#. module: ivis_web_form
+#. odoo-python
+#: code:addons/ivis_web_form/models/model.py:0
+#, python-format
+msgid "Email \"%s\" is already used by another contact."
+msgstr "Die E-Mail-Adresse \"%s\" wird bereits von einem anderen Kontakt verwendet."
+
+#. module: ivis_web_form
+#. odoo-javascript
+#: code:addons/ivis_web_form/static/src/js/000.js:0
+#, javascript-format
+msgid "Loading..."
+msgstr "Wird geladen..."
+
+#. module: ivis_web_form
+#. odoo-javascript
+#: code:addons/ivis_web_form/static/src/js/000.js:0
+#, javascript-format
+msgid "Please select"
+msgstr "Bitte wählen"

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!--
+            Marks the survey form with a data attribute our JS interaction
+            (survey_auto_skip_certification.js) looks for. Only surveys the
+            admin explicitly flagged as "Auto-answer this survey" (see
+            SurveySurvey.auto_skip_certification_prompt) are affected -
+            every other survey/certification in the system keeps behaving
+            exactly like stock Odoo.
+        -->
+        <template id="survey_fill_form_auto_skip_attrs" inherit_id="survey.survey_fill_form">
+            <xpath expr="//form[hasclass('o_survey-fill-form')]" position="attributes">
+                <attribute name="t-att-data-auto-skip-certification">survey.auto_skip_certification_prompt</attribute>
+            </xpath>
+        </template>
+
+        <!--
+            The certificate is delivered by e-mail automatically (core Odoo:
+            survey.certification_mail_template_id, sent from _mark_done())
+            for these flagged surveys, so the manual "Download certification"
+            button/link on the finished screen would be redundant - and,
+            before this whole auto-skip feature existed, was the button that
+            silently failed for the client (certification checkbox wasn't
+            configured), which is what started this whole conversation.
+            Hide it specifically for flagged surveys instead of leaving a
+            button around that no longer matches the "you'll get it by
+            email" message shown above it (see the survey's own "End
+            Message" / description_done field, editable from the Survey
+            form - no code needed for that text).
+        -->
+        <template id="survey_fill_form_done_hide_download_auto_skip" inherit_id="survey.survey_fill_form_done">
+            <xpath expr="//a[contains(@t-att-href, 'get_certification')]/ancestor::div[@t-if='survey.certification'][1]" position="attributes">
+                <attribute name="t-if">survey.certification and not survey.auto_skip_certification_prompt</attribute>
+            </xpath>
+        </template>
+
+    </data>
+</odoo>

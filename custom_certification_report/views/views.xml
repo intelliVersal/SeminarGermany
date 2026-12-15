@@ -1,0 +1,45 @@
+<odoo>
+    <data>
+
+        <record id="view_company_form_inherit" model="ir.ui.view">
+            <field name="name">company.form.view.inherit</field>
+            <field name="model">res.company</field>
+            <field name="inherit_id" ref="base.view_company_form"/>
+            <field name="arch" type="xml">
+                <field name="color" position='after'>
+                    <field name="favicon" widget="image" class="float-start oe_avatar bg-view" />
+                </field>
+            </field>
+        </record>
+
+        <record id="view_slide_channel_form_inherit" model="ir.ui.view">
+            <field name="name">slide.channel.form.view.inherit</field>
+            <field name="model">slide.channel</field>
+            <field name="inherit_id" ref="website_slides.view_slide_channel_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//notebook[1]" position='inside'>
+                    <page string="Certifications">
+                        <group>
+                            <field name="company_id"/>
+                            <field name="headline1"/>
+                            <field name="headline2"/>
+                        </group>
+                         <field name="rechtsgrundlage_content"/>
+                    </page>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_survey_form_inherit_auto_skip" model="ir.ui.view">
+            <field name="name">survey.survey.form.view.inherit.auto.skip</field>
+            <field name="model">survey.survey</field>
+            <field name="inherit_id" ref="survey.survey_survey_view_form"/>
+            <field name="arch" type="xml">
+                <field name="certification_mail_template_id" position="after">
+                    <field name="auto_skip_certification_prompt"/>
+                </field>
+            </field>
+        </record>
+
+    </data>
+</odoo>

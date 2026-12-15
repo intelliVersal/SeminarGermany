@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="rental_schedule_view_gantt_inherit_stock" model="ir.ui.view">
+            <field name="name">sale.order.line.schedule.gantt</field>
+            <field name="model">sale.order.line</field>
+            <field name="inherit_id" ref="sale_renting.sale_order_line_gantt_schedule"/>
+            <field name="arch" type="xml">
+                <xpath expr="//gantt" position="attributes">
+                    <attribute name="default_group_by">categ_id</attribute>
+                </xpath>
+                <field name="order_id" position="after">
+                    <field name="sale_order_line"/>
+                </field>
+                <xpath expr="//gantt/templates//div[@t-name='gantt-popover']" position="inside">
+                    <strong>Products:</strong>
+                    <ul class="p-0">
+                        <li t-foreach="sale_order_line" t-as="line">
+                            <span t-esc="line"/>
+                        </li>
+                    </ul>
+                </xpath>
+            </field>
+        </record>
+
+
+        <record id="rental_schedule_inherit_lot_custom" model="ir.ui.view">
+            <field name="name">sale.order.line.schedule.form</field>
+            <field name="model">sale.order.line</field>
+            <field name="inherit_id" ref="sale_renting.sale_order_line_form_schedule"/>
+            <field name="arch" type="xml">
+                <sheet position="inside">
+                    <field name="sale_products">
+                        <list>
+                            <field name="name"/>
+                            <field name="product_uom_qty"/>
+                            <field name="qty_delivered"/>
+                            <field name="price_subtotal"/>
+                        </list>
+                    </field>
+                </sheet>
+            </field>
+        </record>
+    </data>
+</odoo>
