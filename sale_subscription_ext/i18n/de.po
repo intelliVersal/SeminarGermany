@@ -1,0 +1,226 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sale_subscription_ext
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 17.0+e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-02-20 12:14+0000\n"
+"PO-Revision-Date: 2025-02-20 12:14+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields.selection,name:sale_subscription_ext.selection__sale_order__letter_forwarding_option__abholung
+msgid "Abholung"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_primary_form_view
+msgid "Additional Information"
+msgstr "Zusätzliche Informationen"
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_sale_order__contact_person
+msgid "Ansprechpartner"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields.selection,name:sale_subscription_ext.selection__sale_order__letter_forwarding_option__brief
+msgid "Brief"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_sale_order__letter_forwarding_option
+msgid "Briefweiterleitung"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model,name:sale_subscription_ext.model_res_config_settings
+msgid "Config Settings"
+msgstr "Konfigurationseinstellungen"
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+msgid "Customer"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_tree
+msgid "Customer Name and Address"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_sale_order__customer_phone
+msgid "Customer Phone"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields.selection,name:sale_subscription_ext.selection__sale_order__letter_forwarding_option__email
+msgid "Email"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.view_res_config_settings_form
+msgid ""
+"Email template set here to be used to send email after purchasing "
+"subscription online"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_sale_order__email_for_letters
+msgid "Email zur Briefweiterleitung"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_sale_order__mailbox_company_name
+msgid "Firmennamen am Briefkasten"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+msgid "Future Activities"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+msgid "Late Activities"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_sale_order__local_phone_number
+msgid "Lokale Telefonnummer"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+msgid "My Orders"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields.selection,name:sale_subscription_ext.selection__sale_order__local_phone_number__no
+msgid "No (standard)"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_view_search
+msgid "Order"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+msgid "Order Date"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_sale_order__post_address_letters
+msgid "Postadresse zur Briefweiterleitung"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+msgid "Product"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model,name:sale_subscription_ext.model_sale_order_option
+msgid "Sale Options"
+msgstr "Verkaufsoptionen"
+
+#. module: sale_subscription_ext
+#: model:ir.model,name:sale_subscription_ext.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model,name:sale_subscription_ext.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Verkaufsauftragszeile"
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+msgid "Sales Team"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+msgid "Salesperson"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+msgid "Search Sales Order"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+msgid "Show all records which has next action date is before today"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_sale_order__other_info_extra
+msgid "Sonstige Informationen"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_management.sale_order_portal_content_inherit_sale_management
+msgid "Remove"
+msgstr "Entfernen"
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_tree
+msgid "Subscription Detail"
+msgstr "Geschäftsadressen Info"
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_res_config_settings__subscription_template_id
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_website__subscription_template_id
+msgid "Subscription Order Template"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.actions.act_window,name:sale_subscription_ext.sale_subscription_report_analysis_action
+#: model:ir.ui.menu,name:sale_subscription_ext.menu_sale_subscription_analysis
+msgid "Subscriptions Detail"
+msgstr "Geschäftsadressen Infos"
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_sale_order__forwarding_number
+msgid "Telefonische Weiterleitung auf:"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_sale_order__rent_number
+msgid "Telefonnummer (gemietet)"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model_terms:ir.ui.view,arch_db:sale_subscription_ext.sale_subscription_report_analysis_view_search
+msgid "Today Activities"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model,name:sale_subscription_ext.model_website
+msgid "Website"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields,field_description:sale_subscription_ext.field_sale_order__advertising
+msgid "Werbung"
+msgstr ""
+
+#. module: sale_subscription_ext
+#: model:ir.model.fields.selection,name:sale_subscription_ext.selection__sale_order__local_phone_number__yes
+msgid "Yes"
+msgstr ""

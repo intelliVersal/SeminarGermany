@@ -1,0 +1,116 @@
+.o_gantt_view {
+
+    // ── Note row container ────────────────────────────────────────────────────
+    .o_renting_gantt_note_container {
+        border-bottom: 1px solid #C9CCD2;
+
+        .o_gantt_row {
+            border-bottom: 1px solid #C9CCD2;
+            background: #FFFFFF;
+        }
+
+        .o_gantt_cell {
+            border-left: 1px solid #C9CCD2;
+
+            &.o_gantt_today {
+                border-color: #cec3b7;
+                border-left-color: #dca665;
+                background-color: #fffaeb;
+
+                + .o_gantt_cell {
+                    border-left-color: $gantt-highlight-today-border;
+                }
+            }
+        }
+    }
+
+    // ── Individual note cell ──────────────────────────────────────────────────
+    .o_renting_note_cell {
+        position: relative;
+        cursor: pointer;
+        min-height: 40px;
+
+        &:hover {
+            background-color: rgba(#f7cd1f, 0.15);
+        }
+
+        &.o_gantt_today {
+            background-color: #fffaeb;
+
+            &:hover {
+                background-color: rgba(#dca665, 0.15);
+            }
+        }
+
+        // ── "+" add button wrapper ────────────────────────────────────────────────
+        .o_gantt_cell_buttons {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            z-index: 4;
+        }
+
+        // ── The "+" icon — hidden by default, shown on cell hover ─────────────────
+        .o_gantt_cell_add {
+            display: none !important;
+            background: #F9FAFB;
+            width: 30px;
+            height: 20px;
+            line-height: 16px;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            opacity: 0.85;
+            transition: opacity 0.15s, background 0.15s;
+        }
+
+        // Show the icon when the CELL is hovered
+        &:hover .o_gantt_cell_add {
+            display: flex !important;
+            opacity: 1;
+        }
+
+        // ── Filled note cell ──────────────────────────────────────────────────────
+        .note_renting_pregnant {
+            background: #f7cd1f6b;
+            height: 100px;
+            min-height: 80px;
+            margin: 2px;
+            overflow: auto;
+        }
+
+        &.o_renting_note_cell_filled {
+            .note_renting_pregnant {
+                height: 100%;
+                min-height: 80px;
+            }
+        }
+
+        .o_renting_note_body {
+            height: 100%;
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            padding: 2px 4px;
+            overflow: hidden;
+
+            &.note_renting_pregnant {
+                background-color: #fefacd; // yellow sticky-note background like Odoo 17
+            }
+
+            .renting-data-tag {
+                font-size: 11px;
+                line-height: 1.4;
+                color: #333;
+                white-space: pre-wrap;
+                word-break: break-word;
+                overflow: hidden;
+                max-height: 100%;
+                width: 100%;
+            }
+        }
+    }
+}

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+=============================================================================
+NOT USED IN ODOO 19 ANYMORE
+The QWeb templates below (GanttView, GanttView.Row) were written for the
+Odoo 17 legacy widget-based Gantt renderer (web_gantt).
+
+From Odoo 18 onwards, the entire Gantt view was rewritten as native OWL
+components. The old t-name="GanttView" / t-name="GanttView.Row" template
+system no longer exists in web_gantt in Odoo 19. Registering these templates
+would cause a silent no-op at best, or a template conflict at worst.
+
+Also removed: t-log debug directives — deprecated and removed in Odoo 18+.
+
+HOW TO CUSTOMISE GANTT IN ODOO 19:
+Use the OWL patch() system instead:
+
+    import { patch } from "@web/core/utils/patch";
+    import { GanttRenderer } from "@web_gantt/gantt_renderer";
+    patch(GanttRenderer.prototype, {
+        // your overrides here
+    });
+
+The weekend CSS class (.o_weekend_day) is still active via main.css.
+=============================================================================
+
+<templates xml:space="preserve">
+
+    <div t-name="GanttView" class="o_gantt_view">
+        ... (full Odoo 17 template — removed, not compatible with Odoo 19)
+    </div>
+
+    <div t-name="GanttView.Row" ...>
+        ... (full Odoo 17 template — removed, not compatible with Odoo 19)
+    </div>
+
+</templates>
+-->
+
+<templates xml:space="preserve">
+    <!-- Gantt OWL customisations for Odoo 19 go here using patch() approach -->
+</templates>

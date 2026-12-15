@@ -1,0 +1,27 @@
+<odoo>
+    <data>
+
+        <record id="view_order_form_rentalo" model="ir.ui.view">
+            <field name="name">delivery.sale.order.form.rental</field>
+            <field name="model">sale.order</field>
+            <field name="inherit_id" ref="sale.view_order_form"/>
+            <field name="arch" type="xml">
+                <field name="partner_id" position='after'>
+                    <field name="custom_card_name" invisible="1" />
+                </field>
+            </field>
+        </record>
+
+        <record id="product_category_form_inh" model="ir.ui.view">
+            <field name="name">product.category.form</field>
+            <field name="model">product.category</field>
+            <field name="inherit_id" ref="product.product_category_form_view"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='parent_id']" position="after">
+                    <field name="color" widget="color_picker"/>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <!-- Form from subscription App -->
+    <record id="sale_subscription_primary_form_view" model="ir.ui.view">
+        <field name="name">sale.subscription.order.primary.form</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_subscription.sale_subscription_order_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='notes']" position="after">
+                <page string="Additional Information" name="additional_information">
+                    <group>
+                        <group>
+                            <field name="mailbox_company_name"/>
+                            <field name="contact_person"/>
+                            <field name="letter_forwarding_option"/>
+                            <field name="email_for_letters" widget="email" invisible="letter_forwarding_option != 'email'"/>
+                        </group>
+                        <group>
+                            <field name="local_phone_number"/>
+                            <field name="rent_number" widget="phone"/>
+                            <field name="forwarding_number" widget="phone"/>
+                            <field name="advertising"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="post_address_letters"/>
+                        <field name="other_info_extra"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_subscription_view_search" model='ir.ui.view'>
+        <field name='name'>sale.order.subscription.search.inherit</field>
+        <field name='model'>sale.order</field>
+        <field name="inherit_id" ref="sale_subscription.sale_subscription_view_search" />
+        <field name='arch' type='xml'>
+            <field name="partner_id" position="after">
+                <field name="name" string="Order" filter_domain="['|', ('name', 'ilike', self), ('client_order_ref', 'ilike', self)]"/>
+            </field>
+            <field name="name" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="sale_subscription_report_analysis_view_tree" model="ir.ui.view">
+        <field name="name">sale.order.view.tree</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <list string="Subscription Detail" create="0" delete="0">
+                <field name="name" optional="hidden"/>
+                <field name="mailbox_company_name" optional="show"/>
+                <field name="contact_person" optional="show"/>
+                <field name="customer_phone" optional="show"/>
+                <field name="letter_forwarding_option" optional="show"/>
+                <field name="email_for_letters" widget="email" invisible="letter_forwarding_option != 'email'" optional="show"/>
+                <field name="rent_number" optional="show"/>
+                <field name="post_address_letters" optional="show"/>
+                <field name="advertising" optional="show"/>
+                 <field name="partner_id" string="Customer Name and Address" widget="res_partner_many2one" context="{'res_partner_search_mode': 'customer', 'show_address': 1, 'show_vat': True}" optional="show"/>
+                <field name="local_phone_number" optional="show"/>
+                <field name="rent_number" widget="phone" optional="show"/>
+                <field name="forwarding_number" widget="phone" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sale_subscription_report_analysis_view_search" model="ir.ui.view">
+        <field name="name">sale.order.view.search</field>
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <search string="Search Sales Order">
+                <field name="name" string="Order" 
+                        filter_domain="['|','|','|','|','|','|','|','|','|','|','|','|','|', '|', '|',
+                        ('name', 'ilike', self),  ('client_order_ref', 'ilike', self), 
+                        ('partner_id', 'child_of', self), ('customer_phone', 'ilike', self) , 
+                        ('mailbox_company_name', 'ilike', self) ,  ('contact_person', 'ilike', self), 
+                        ('letter_forwarding_option', 'ilike', self), ('email_for_letters', 'ilike', self), 
+                        ('rent_number', 'ilike', self),  ('post_address_letters', 'ilike', self), 
+                        ('advertising', 'ilike', self), ('partner_id', 'ilike', self), 
+                        ('local_phone_number', 'ilike', self), ('rent_number', 'ilike', self), 
+                        ('forwarding_number', 'ilike', self), ('other_info_extra', 'ilike', self)]"/>
+                <field name="partner_id" operator="child_of"/>
+                <field name="user_id"/>
+                <field name="team_id" string="Sales Team"/>
+                <field name="order_line" string="Product" filter_domain="[('order_line.product_id', 'ilike', self)]"/>
+<!--                v19 upgrade-->
+<!--                <field name="analytic_account_id" groups="analytic.group_analytic_accounting"/>-->
+                <!-- We only allow to search on the following sale order line fields (product, name) because the other fields, such as price, quantity, ...
+                    will not be searched as often, and if they need to be searched it's usually in the context of products
+                    and then they can be searched from the page listing the sale order lines related to a product (from the product itself).
+                -->
+<!--                <filter string="My Orders" domain="[('user_id', '=', uid)]" name="my_sale_orders_filter"/>-->
+<!--                <filter invisible="1" string="Late Activities" name="activities_overdue" domain="[('my_activity_date_deadline', '&lt;', context_today().strftime('%Y-%m-%d'))]" help="Show all records which has next action date is before today"/>-->
+<!--                <filter invisible="1" string="Today Activities" name="activities_today" domain="[('my_activity_date_deadline', '=', context_today().strftime('%Y-%m-%d'))]"/>-->
+<!--                <filter invisible="1" string="Future Activities" name="activities_upcoming_all" domain="[('my_activity_date_deadline', '&gt;', context_today().strftime('%Y-%m-%d'))]"/>-->
+<!--                <group expand="0" string="Group By">-->
+<!--                    <filter string="Salesperson" name="salesperson" domain="[]" context="{'group_by': 'user_id'}"/>-->
+<!--                    <filter name="customer" string="Customer" domain="[]" context="{'group_by': 'partner_id'}"/>-->
+<!--                    <filter string="Order Date" name="order_month" domain="[]" context="{'group_by': 'date_order'}"/>-->
+<!--                </group>-->
+            </search>
+        </field>
+    </record>
+
+    <record id="sale_subscription_report_analysis_action" model="ir.actions.act_window">
+        <field name="name">Subscriptions Detail</field>
+        <field name="res_model">sale.order</field>
+        <field name="view_mode">list</field>
+        <field name="domain">[('is_subscription', '=', True), ('subscription_state', 'not in', ['2_renewal', '5_renewed'] )]</field>
+        <field name="context">{}</field>
+        <field name="search_view_id" ref="sale_subscription_report_analysis_view_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+        (0, 0, {'view_mode': 'list', 'view_id': ref('sale_subscription_ext.sale_subscription_report_analysis_view_tree')}),
+        ]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+            </p>
+        </field>
+
+    </record>
+
+
+    <menuitem id="menu_sale_subscription_analysis"
+              name="Subscriptions Detail"
+              parent="sale_subscription.menu_sale_subscription_report"
+              action="sale_subscription_ext.sale_subscription_report_analysis_action"
+              sequence="2"/>
+
+</odoo>

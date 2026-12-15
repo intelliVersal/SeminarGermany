@@ -1,0 +1,91 @@
+<odoo>
+    <data>
+        <!-- Static inherit to apply js_class="renting_gantt" to the rental schedule gantt -->
+        <record id="rental_schedule_gantt_js_class_inherit" model="ir.ui.view">
+            <field name="name">sale.order.line.gantt.schedule.renting.inherit</field>
+            <field name="model">sale.order.line</field>
+            <field name="inherit_id" ref="sale_renting.sale_order_line_gantt_schedule"/>
+            <field name="arch" type="xml">
+                <xpath expr="//gantt" position="attributes">
+                    <attribute name="js_class">renting_gantt</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Note form (popup dialog) -->
+        <record id="view_note_form" model="ir.ui.view">
+            <field name="name">liklee_renting_gantt.note.form</field>
+            <field name="model">liklee_renting_gantt.note</field>
+            <field name="arch" type="xml">
+                <form string="Note">
+                    <sheet>
+                        <field name="company_id" invisible="1"/>
+                        <field name="note_date" readonly="1"/>
+                        <field name="return_date" readonly="1" invisible="1"/>
+                        <field name="pickup_date" readonly="1" invisible="1"/>
+                        <field name="note" widget="html"/>
+                        <field name="note_text" readonly="1" invisible="1"/>
+                    </sheet>
+                    <footer>
+                        <button string="Save" special="save" class="btn-primary"/>
+                        <button string="Discard" special="cancel" class="btn-secondary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_note_form_full" model="ir.ui.view">
+            <field name="name">liklee_renting_gantt.note.form.full</field>
+            <field name="model">liklee_renting_gantt.note</field>
+            <field name="arch" type="xml">
+                <form string="Note">
+                    <sheet>
+                        <field name="company_id" invisible="1"/>
+                        <group>
+                            <group>
+                                <field name="note_date"/>
+                            </group>
+                            <group>
+                                <field name="pickup_date" readonly="1" invisible="1"/>
+                                <field name="return_date" readonly="1" invisible="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="note" widget="html"/>
+                        </group>
+                        <group groups="base.group_no_one">
+                            <field name="note_text"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_note_list" model="ir.ui.view">
+            <field name="name">liklee_renting_gantt.note</field>
+            <field name="model">liklee_renting_gantt.note</field>
+            <field name="arch" type="xml">
+                <list string="Rental Notes">
+                    <field name="company_id" column_invisible="True"/>
+                    <field name="note_date"/>
+                    <field name="note"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="action_note" model="ir.actions.act_window">
+            <field name="name">Renting Note</field>
+            <field name="res_model">liklee_renting_gantt.note</field>
+            <field name="view_mode">list,form</field>
+            <field name="view_ids" eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('liklee_renting_gantt.view_note_list')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('liklee_renting_gantt.view_note_form_full')})]"/>
+        </record>
+
+        <menuitem id="menu_sale_renting_note" name="Rental Notes"
+                  action="liklee_renting_gantt.action_note"
+                  groups="sales_team.group_sale_manager"
+                  sequence="30"
+                  parent="sale_renting.menu_rental_config"/>
+    </data>
+</odoo>

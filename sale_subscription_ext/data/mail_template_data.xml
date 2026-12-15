@@ -1,0 +1,166 @@
+<odoo>
+    <data noupdate="0">
+        <!-- Locate and make the existing mail template updatable -->
+        <function name="write" model="ir.model.data">
+            <function name="search" model="ir.model.data">
+                <value eval="[('module', '=', 'sale_subscription'), ('name', '=', 'email_payment_reminder')]" />
+            </function>
+            <value eval="{'noupdate': False}" />
+        </function>
+
+        <record id="sale_subscription.email_payment_reminder" model="mail.template">                    
+            <field name="body_html" type="html">
+                <table border="0" cellpadding="0" cellspacing="0" style="padding-top: 16px; background-color: #F1F1F1; font-family:Verdana, Arial,sans-serif; color: #454748; width: 100%; border-collapse:separate;">
+                    <tr>
+                        <td align="center">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="padding: 16px; background-color: white; color: #454748; border-collapse:separate;">
+                                <tbody>
+                                    <!-- HEADER -->
+                                    <tr>
+                                        <td align="center" style="min-width: 590px;">
+                                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                                <tr>
+                                                    <td valign="middle">
+                                                        <t t-set="company" t-value="object.company_id or object.user_id.company_id or user.company_id"/>
+                                                        <t t-if="object.partner_id.lang == 'de_DE'">
+                                                            <span style="font-size: 10px;">Ihr Abonnement</span>
+                                                        </t>
+                                                        <t t-else="">
+                                                            <span style="font-size: 10px;">Your Subscription</span>
+                                                        </t>
+                                                        <br/>
+                                                        <span style="font-size: 20px; font-weight: bold;" t-out="object.name or ''">Office Cleaning Service</span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td valign="middle" align="right" t-if="not company.uses_default_logo">
+                                                        <img t-attf-src="/logo.png?company={{ company.id }}" style="padding: 0px; margin: 0px; height: auto; width: 80px;" t-att-alt="company.name"/>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td colspan="2" style="text-align:center;">
+                                                        <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin:16px 0px 16px 0px;"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <!-- CONTENT -->
+                                    <tr>
+                                        <td align="center" style="min-width: 590px;">
+                                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                                <tr>
+                                                    <td valign="top" style="font-size: 13px;">
+                                Hallo 
+                                                        <t t-out="object.partner_id.name or ''">Brandon Freeman</t>,
+                                                        <br/>
+                                                        <br/>
+                                                        <t t-if="ctx.get('payment_token') and ctx.get('total_amount')">
+                                    wir konnten die Zahlung für Ihr Abonnement mit Ihrer Zahlungsmethode
+                                    
+                                                            <t t-out="ctx['payment_token'] or ''">TOKEN</t>
+                                    in Höhe von 
+                                                            <t t-out="ctx['total_amount'] or ''">10</t>
+                                                            <t t-out="ctx.get('currency_name') or ''">$</t>.
+                                    
+                                                            <t t-if="ctx.get('error')">
+                                        Ihre Bank oder Zahlungsdienstleister hat folgende Rückmeldung zu dem Problem gemeldet: <pre t-out="ctx['error'] or ''"></pre>.
+                                    
+                                                            </t>
+                                                        </t>
+                                                        <t t-else="">
+                                    Wir waren nicht in der Lage, die Zahlung für Ihr Abonnement zu verarbeiten, weil wir keine Zahlungsmethode für Sie gespeichert haben.
+                                </t>
+                                                        <br/>
+                                                        <br/>
+                                <t t-if="object.partner_id.lang == 'de_DE'">
+                                Ihr Abonnement 
+                                                        <t t-out="ctx.get('code') or ''">CODE</t> ist noch gültig, wird jedoch am 
+                                                        <t t-out="format_date(ctx.get('date_close')) or ''">05/05/2021</t> 
+                                                        <strong>ausgesetzt</strong>, falls wir bis dahin keinen Zahlungseingang verzeichnen können (wir werden es täglich erneut versuchen). Die Briefweiterleitung wird zum <t t-out="object.next_invoice_date and (object.next_invoice_date + datetime.timedelta(days=10)) or ''"/> pausiert. Briefe werden erst nach vollständiger Begleichung der Rechnung weitergeleitet.
+                                Bitte vergewissern Sie sich, dass Ihr Konto ausreichend gedeckt ist.
+                                </t>
+                                                        <t t-else="">
+                                Your subscription 
+                                                        <t t-out="ctx.get('code') or ''">CODE</t> is still valid, but will be 
+                                                        <strong>suspended</strong> on 
+                                                        <t t-out="format_date(ctx.get('date_close')) or ''">05/05/2021</t> 
+                                if we have not received payment by then (we will retry daily). Letter forwarding will be paused as of <t t-out="object.next_invoice_date and (object.next_invoice_date + datetime.timedelta(days=10)) or ''"/>. Letters will only be forwarded once the invoice has been paid in full.
+                                Please make sure your account is sufficiently funded.
+                                </t>
+                                                        <br/>
+                                                        <br/>
+                                Mit Fragen können Sie sich jederzeit gerne an uns wenden.
+                                                        <br/>
+                                                        <br/>
+                                Vielen Dank, dass Sie sich für 
+                                                        <t t-out="company.name or ''">YourCompany</t>!
+                                
+                                                        <div>
+                                                            <t t-if="user.signature">
+                                                                <br/>
+                                                                <br/>
+                                                                <t t-out="user.signature or ''">--
+                                                                    <br/>Mitchell Admin
+                                                                </t>
+                                                            </t>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="text-align:center;">
+                                                        <hr width="100%" style="background-color:rgb(204,204,204);border:medium none;clear:both;display:block;font-size:0px;min-height:1px;line-height:0; margin: 16px 0px 16px 0px;"/>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                    <!-- FOOTER -->
+                                    <tr>
+                                        <td align="center" style="min-width: 590px;">
+                                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: white; font-size: 11px; padding: 0px 8px 0px 8px; border-collapse:separate;">
+                                                <tr>
+                                                    <td valign="middle" align="left">
+                                                        <t t-out="company.name or ''">YourCompany</t>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td valign="middle" align="left" style="opacity: 0.7;">
+                                                        <t t-if="company.phone">
+                                                            <t t-out="company.phone or ''">+1 650-123-4567</t> |
+                                
+                                                        </t>
+                                                        <t t-if="company.email">
+                                                            <a t-attf-href="'mailto:%s' % {{ company.email }}" style="text-decoration:none; color: #454748;" t-out="company.email or ''">info@yourcompany.com</a> |
+                                
+                                                        </t>
+                                                        <t t-if="company.website">
+                                                            <a t-attf-href="'%s' % {{ company.website }}" style="text-decoration:none; color: #454748;" t-out="company.website or ''">http://www.example.com</a>
+                                                        </t>
+                                                    </td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </td>
+                    </tr>
+                    <!-- POWERED BY -->
+                    <tr>
+                        <td align="center" style="min-width: 590px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="590" style="min-width: 590px; background-color: #F1F1F1; color: #454748; padding: 8px; border-collapse:separate;">
+                                <tr>
+                                    <td style="text-align: center; font-size: 13px;">
+                    Powered by 
+                                        <a target="_blank" href="https://www.odoo.com?utm_source=db&amp;utm_medium=mail" style="color: #875A7B;">Odoo</a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </field>
+        </record>
+    </data>
+</odoo>

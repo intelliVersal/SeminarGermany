@@ -1,0 +1,16 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* sales_report_product_image
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: \n"
+
+#. module: sales_report_product_image
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:sales_report_product_image.report_saleorder_document_inherit
+msgid "Product Image"
+msgstr "Produktbild"

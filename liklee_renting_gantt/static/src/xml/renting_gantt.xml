@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="liklee_renting_gantt.GanttRenderer"
+       t-inherit="web_gantt.GanttRenderer"
+       t-inherit-mode="extension">
+
+        <!-- Add renting note row header in the row headers sidebar -->
+        <xpath expr="//div[hasclass('o_gantt_row_headers')]" position="inside">
+            <t t-if="rentingNoteRow">
+                <div
+                        class="o_gantt_row_header o_gantt_row_sidebar position-sticky border-end start-0 bg-view d-flex align-items-center justify-content-end"
+                        t-att-style="getGridPosition({ row: rentingNoteRow.grid.row })"
+                >
+                    <h4
+                            class="o_gantt_row_title pe-3 my-0 fw-bold"
+                            t-att-title="rentingNoteRow.name"
+                            t-esc="rentingNoteRow.name"
+                    />
+                </div>
+            </t>
+        </xpath>
+
+        <!-- Add renting note cells row before the total row -->
+        <xpath expr="//div[hasclass('o_gantt_cells')]" position="inside">
+            <t t-if="rentingNoteRow">
+                <t t-call="{{ constructor.rentingNoteRowTemplate }}"/>
+            </t>
+        </xpath>
+
+    </t>
+
+    <!-- Rental Notes cells row -->
+    <t t-name="liklee_renting_gantt.GanttRenderer.rentingNoteRow">
+        <t t-foreach="columns" t-as="column" t-key="column.index">
+            <t t-set="rentDate" t-value="column.start.toFormat('yyyy-MM-dd')"/>
+            <t t-set="rentNote" t-value="rentingNotesData_by_date[rentDate]"/>
+            <div
+                    class="o_gantt_cell o_renting_note_cell o_gantt_hoverable"
+                    t-att-class="{
+                    o_gantt_today: column.isToday,
+                    o_gantt_cell_folded: column.isFolded
+                }"
+                    t-att-style="getGridPosition({ column: column.grid.column, row: rentingNoteRow.grid.row })"
+                    t-on-click.synthetic="(ev) => this.onRentingNoteClicked(rentDate)"
+            >
+                <div
+                        class="o_renting_note_body"
+                        t-att-class="{ note_renting_pregnant: rentNote }"
+                >
+                    <t t-if="!rentNote">
+                        <div class="o_gantt_cell_buttons justify-content-center">
+                            <div class="position-absolute d-flex"
+                                 t-on-click.synthetic="(ev) => { ev.stopPropagation(); this.onRentingNoteAdd(rentDate); }">
+                                <i title="Create" class="o_gantt_cell_add fa fa-plus d-flex justify-content-center"/>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-if="rentNote">
+                        <div class="renting-data-tag">
+                            <t t-out="rentNote.note_text"/>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </t>
+</templates>
