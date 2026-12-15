@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="sh_recurring_activities_view_form" model="ir.ui.view">
+        <field name="name">Recurring Activities</field>
+        <field name="model">sh.recurring.activities</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <group>
+                        <field name="reference"/>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="sh_time_deadline" widget="float_time"/>
+                            <field name="sh_activity_alarm_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="activity_id" required="1"/>
+                            <field name="user_id" required="1"/>
+                            <field name="sh_user_ids" widget="many2many_tags"/>
+                            <field name="supervisor_id"/>
+                            <field name="sh_activity_tags" widget="many2many_tags"
+                                   options="{'color_field': 'color', 'no_create_edit': True}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="summary"/>
+                        <field name="description"/>
+                    </group>
+                    <notebook>
+                        <page name="recurrent" string="Repetition">
+                            <group>
+                                <group>
+                                    <label for="interval"/>
+                                    <div class="o_row">
+                                        <field name="interval" required="1"/>
+                                        <field name="rrule_type" required="1"/>
+                                    </div>
+                                    <label string="Until" for="end_type"/>
+                                    <div class="o_row">
+                                        <field name="end_type" required="1"/>
+                                        <field name="count"
+                                               invisible="end_type != 'count'"/>
+                                        <field name="until"
+                                               invisible="end_type != 'end_date'"/>
+                                    </div>
+                                </group>
+                                <group>
+                                    <field name="mo" invisible="rrule_type != 'weekly'"/>
+                                    <field name="tu" invisible="rrule_type != 'weekly'"/>
+                                    <field name="we" invisible="rrule_type != 'weekly'"/>
+                                    <field name="th" invisible="rrule_type != 'weekly'"/>
+                                    <field name="fr" invisible="rrule_type != 'weekly'"/>
+                                    <field name="sa" invisible="rrule_type != 'weekly'"/>
+                                    <field name="su" invisible="rrule_type != 'weekly'"/>
+
+                                    <label string="Day of Month" for="month_by"
+                                           invisible="rrule_type != 'monthly'"/>
+                                    <div class="o_row">
+                                        <field name="month_by"
+                                               invisible="rrule_type != 'monthly'"/>
+                                        <field name="day"
+                                               required="month_by == 'date' and rrule_type == 'monthly'"
+                                               invisible="month_by != 'date' or rrule_type != 'monthly'"/>
+                                        <field name="byday" string="The"
+                                               required="month_by == 'day' and rrule_type == 'monthly'"
+                                               invisible="month_by != 'day' or rrule_type != 'monthly'"/>
+                                        <field name="weekday" nolabel="1"
+                                               required="month_by == 'day' and rrule_type == 'monthly'"
+                                               invisible="month_by != 'day' or rrule_type != 'monthly'"/>
+                                    </div>
+
+                                    <label string="Month of Year" for="month_year"
+                                           invisible="rrule_type != 'yearly'"/>
+                                    <div class="o_row" invisible="rrule_type != 'yearly'">
+                                        <field name="month_year"
+                                               required="rrule_type == 'yearly'"
+                                               invisible="rrule_type != 'yearly'"/>
+                                        <field name="day"
+                                               required="month_year != False and rrule_type == 'yearly'"
+                                               invisible="rrule_type != 'yearly'"/>
+                                        Day
+                                    </div>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="sh_recurring_activities_view_tree" model="ir.ui.view">
+        <field name="name">Recurring Activities</field>
+        <field name="model">sh.recurring.activities</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="reference"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="sh_recurring_activities_action" model="ir.actions.act_window">
+        <field name="name">Recurring Activities</field>
+        <field name="res_model">sh.recurring.activities</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

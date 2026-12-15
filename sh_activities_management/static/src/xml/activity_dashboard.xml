@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="activity_dashboard.dashboard">
+        <div class="sh_activity_dashboard_div">
+
+            <!-- Feedback Modal -->
+            <div t-if="state.showModal" class="modal show d-block" tabindex="-1">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">Activity Feedback</h5>
+                            <button type="button" class="btn-close" t-on-click="onCloseModal"/>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-group">
+                                <label>Feedback</label>
+                                <textarea class="form-control"
+                                          t-model="state.feedback"/>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-primary" t-on-click="onSubmitFeedback">Done</button>
+                            <button class="btn btn-secondary" t-on-click="onCloseModal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <section class="filter bg-light p-3 mb-3">
+                <div class="container">
+                    <div class="row g-3">
+
+                        <!-- Activity Type -->
+                        <div class="col-lg-3 col-md-4 col-12">
+                            <input class="form-control"
+                                   list="activity_type_list"
+                                   placeholder="Activity Type"
+                                   t-on-change="(ev) => { state.filterType = ev.target.value; onFilterChange(); }"/>
+                            <datalist id="activity_type_list">
+                                <t t-foreach="state.activityTypes" t-as="type" t-key="type.id">
+                                    <option t-att-data-id="type.id" t-att-value="type.name"/>
+                                </t>
+                            </datalist>
+                        </div>
+
+                        <!-- Supervisor -->
+                        <div t-if="state.showSupervisor" class="col-lg-3 col-md-4 col-12">
+                            <input class="form-control"
+                                   list="supervisor_list"
+                                   placeholder="Supervisor"
+                                   t-on-change="(ev) => { state.filterSupervisor = ev.target.value; onFilterChange(); }"/>
+                            <datalist id="supervisor_list">
+                                <t t-foreach="state.users" t-as="u" t-key="u.id">
+                                    <option t-att-data-id="u.id" t-att-value="u.name"/>
+                                </t>
+                            </datalist>
+                        </div>
+
+                        <!-- User -->
+                        <div t-if="state.showUser" class="col-lg-3 col-md-4 col-12">
+                            <input class="form-control"
+                                   list="user_list"
+                                   placeholder="User"
+                                   t-on-change="(ev) => { state.filterUser = ev.target.value; onFilterChange(); }"/>
+                            <datalist id="user_list">
+                                <t t-foreach="state.users" t-as="u" t-key="u.id">
+                                    <option t-att-data-id="u.id" t-att-value="u.name"/>
+                                </t>
+                            </datalist>
+                        </div>
+
+                        <!-- Date Filter -->
+                        <div class="col-lg-3 col-md-4 col-12">
+                            <select class="form-select" t-on-change="onDateFilterChange">
+                                <option value="">Select Date</option>
+                                <option value="today">Today</option>
+                                <option value="yesterday">Yesterday</option>
+                                <option value="weekly">Current Week</option>
+                                <option value="prev_week">Previous Week</option>
+                                <option value="monthly">Current Month</option>
+                                <option value="prev_month">Previous Month</option>
+                                <option value="cur_year">Current Year</option>
+                                <option value="prev_year">Previous Year</option>
+                                <option value="custom">Custom</option>
+                            </select>
+                        </div>
+
+                        <!-- Custom Date Range -->
+                        <t t-if="state.showStartDate">
+                            <div class="col-lg-3 col-md-4 col-12">
+                                <input type="date" class="form-control"
+                                       t-on-change="(ev) => { state.startDate = ev.target.value; onFilterChange(); }"/>
+                            </div>
+                            <div class="col-lg-3 col-md-4 col-12">
+                                <input type="date" class="form-control"
+                                       t-on-change="(ev) => { state.endDate = ev.target.value; onFilterChange(); }"/>
+                            </div>
+                        </t>
+
+                        <!-- Document Model -->
+                        <t t-if="state.showDocumentModel">
+                            <div class="col-lg-3 col-md-4 col-12">
+                                <input class="form-control"
+                                       list="document_model_list"
+                                       placeholder="Model"
+                                       t-on-change="(ev) => { state.filterModel = ev.target.value; onFilterChange(); }"/>
+                                <datalist id="document_model_list">
+                                    <t t-foreach="state.documentModels" t-as="m" t-key="m.id">
+                                        <option t-att-data-id="m.id" t-att-value="m.name"/>
+                                    </t>
+                                </datalist>
+                            </div>
+                        </t>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Tables (server-rendered HTML) -->
+            <div class="container" t-on-click="onTableClick">
+                <t t-out="state.countHtml"/>
+                <t t-out="state.todoHtml"/>
+                <t t-out="state.allHtml"/>
+                <t t-out="state.completedHtml"/>
+                <t t-out="state.overdueHtml"/>
+                <t t-out="state.cancelledHtml"/>
+            </div>
+
+        </div>
+    </t>
+
+</templates>
